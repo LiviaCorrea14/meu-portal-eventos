@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição e Reserva | PulseCultural</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="../index.html" class="logo">Pulse<span>Cultural</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="evento-detalhe.html">Detalhes</a></li>
+          <li><a href="inscricao.html" class="ativo">Inscrição</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container secao-espacada">
+    <header class="secao-cabecalho formulario-cabecalho">
+      <h1>Cadastro e Reserva de Ingresso</h1>
+      <p>Preencha os dados abaixo para garantir sua participação no evento.</p>
+    </header>
+
+    <form action="#" method="post" class="formulario-inscricao">
+      <fieldset class="grupo-campos">
+        <legend>Dados do Participante</legend>
+
+        <div class="campo">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex: Ana Beatriz Silva" required>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail para envio do ingresso *</label>
+          <input type="email" id="email" name="email" placeholder="ana@exemplo.com" required>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="quantidade">Quantidade de Ingressos (1 a 5) *</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" max="5" value="1" required>
+          </div>
+
+          <div class="campo">
+            <label for="data_evento">Data Desejada *</label>
+            <input type="date" id="data_evento" name="data_evento" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="estado">Estado de Origem</label>
+          <select id="estado" name="estado">
+            <option value="">Selecione seu estado...</option>
+            <option value="MS">Mato Grosso do Sul</option>
+            <option value="SP">São Paulo</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PR">Paraná</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-campos">
+        <legend>Opções de Ingresso e Preferências</legend>
+
+        <div class="campo">
+          <span class="rotulo-grupo">Categoria de Ingresso:</span>
+          <div class="opcoes-inline">
+            <label for="cat_pista" class="opcao-item">
+              <input type="radio" id="cat_pista" name="categoria" value="pista" checked>
+              Pista
+            </label>
+            <label for="cat_camarote" class="opcao-item">
+              <input type="radio" id="cat_camarote" name="categoria" value="camarote">
+              Camarote
+            </label>
+            <label for="cat_vip" class="opcao-item">
+              <input type="radio" id="cat_vip" name="categoria" value="vip">
+              VIP
+            </label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <span class="rotulo-grupo">Atividades e Oficinas de Interesse:</span>
+          <div class="opcoes-lista">
+            <label for="oficina_musica" class="opcao-item">
+              <input type="checkbox" id="oficina_musica" name="interesses" value="musica">
+              Oficina de Produção Musical
+            </label>
+            <label for="oficina_arte" class="opcao-item">
+              <input type="checkbox" id="oficina_arte" name="interesses" value="arte">
+              Live Painting e Arte Urbana
+            </label>
+            <label for="oficina_gastro" class="opcao-item">
+              <input type="checkbox" id="oficina_gastro" name="interesses" value="gastronomia">
+              Degustação Gastronômica Guiada
+            </label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="comprovante">Comprovante de Estudante (Opcional para Meia-Entrada)</label>
+          <input type="file" id="comprovante" name="comprovante" accept=".pdf,.jpg,.png">
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações ou Necessidades Especiais</label>
+          <textarea id="observacoes" name="observacoes" rows="4" placeholder="Informe se precisa de acessibilidade, intérprete de Libras ou restrições alimentares..."></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primario btn-bloco">Confirmar Reserva</button>
+    </form>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>&copy; 2026 PulseCultural. Todos os direitos reservados.</p>
+      <p class="aviso-legal">Aviso: Este portal é um projeto acadêmico fictício para divulgação cultural.</p>
+      <p>Contato: <a href="mailto:contato@pulsecultural.com.br">contato@pulsecultural.com.br</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

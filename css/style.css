@@ -1,0 +1,550 @@
+/* =========================================================
+   1. RESET & BOX MODEL UNIVERSAL
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cor-primaria: #d97706;
+  --cor-primaria-escura: #b45309;
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-borda: #e2e8f0;
+  --cor-escuro: #0f172a;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* =========================================================
+   2. MÍDIAS FLUIDAS
+   ========================================================= */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================================
+   3. UTILITÁRIOS E BOTÕES (MOBILE-FIRST: 1 COLUNA)
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.secao-espacada {
+  padding: 2.5rem 1.25rem;
+}
+
+.secao-cabecalho {
+  margin-bottom: 2rem;
+}
+
+.secao-cabecalho h1,
+.secao-cabecalho h2 {
+  font-size: 1.75rem;
+  color: var(--cor-escuro);
+  margin-bottom: 0.5rem;
+}
+
+.formulario-cabecalho {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s, color 0.2s;
+  min-height: 44px;
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-escura);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.btn-bloco {
+  width: 100%;
+}
+
+/* =========================================================
+   4. CABEÇALHO E NAVEGAÇÃO (FLEXBOX)
+   ========================================================= */
+.cabecalho {
+  background-color: var(--cor-escuro);
+  color: #ffffff;
+  padding: 1rem 0;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--cor-primaria);
+}
+
+.menu-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.menu-lista a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.menu-lista a:hover,
+.menu-lista a.ativo {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   5. BANNER E VITRINE DE EVENTOS (GRID MOBILE 1 COLUNA)
+   ========================================================= */
+.banner-destaque {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 3.5rem 0;
+}
+
+.tag-destaque {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.banner-texto h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.banner-texto p {
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+  max-width: 600px;
+}
+
+.banner-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.grade-eventos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card-evento {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-evento img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-corpo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-data {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-bottom: 0.35rem;
+}
+
+.card-corpo h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.card-local {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+/* =========================================================
+   6. PÁGINA DE DETALHES (TABELA, LISTAS E IFRAMES)
+   ========================================================= */
+.layout-detalhes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.evento-cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.evento-cabecalho h1 {
+  font-size: 1.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+}
+
+.bloco-texto {
+  margin-bottom: 2rem;
+}
+
+.bloco-texto h2,
+.caixa-info h2,
+.card-lateral h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+  color: var(--cor-escuro);
+}
+
+.bloco-texto p {
+  margin-bottom: 1rem;
+}
+
+.grade-regras {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.caixa-info,
+.card-lateral {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.card-lateral {
+  margin-bottom: 1.5rem;
+}
+
+.card-lateral p {
+  margin-bottom: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+.lista-estilizada {
+  padding-left: 1.25rem;
+}
+
+.lista-estilizada li {
+  margin-bottom: 0.5rem;
+}
+
+.tabela-responsiva {
+  overflow-x: auto;
+}
+
+.tabela-ingressos {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.tabela-ingressos th,
+.tabela-ingressos td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-ingressos th {
+  background-color: var(--cor-escuro);
+  color: #ffffff;
+}
+
+.midia-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+}
+
+.midia-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapa-container {
+  aspect-ratio: 4 / 3;
+}
+
+.link-mapa-alternativo {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.link-mapa-alternativo a {
+  color: var(--cor-primaria-escura);
+  font-weight: 600;
+}
+
+/* =========================================================
+   7. FORMULÁRIO DE INSCRIÇÃO
+   ========================================================= */
+.formulario-inscricao {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.grupo-campos {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grupo-campos legend {
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0 0.5rem;
+  color: var(--cor-primaria-escura);
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+
+.campo label,
+.rotulo-grupo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="number"],
+.campo input[type="date"],
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-primaria);
+  border-color: transparent;
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.opcoes-inline,
+.opcoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.opcao-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* =========================================================
+   8. PÁGINA SOBRE & FAQ
+   ========================================================= */
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--cor-escuro);
+}
+
+.faq-item p {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  color: var(--cor-texto-suave);
+}
+
+.redes-sociais {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   9. RODAPÉ
+   ========================================================= */
+.rodape {
+  background-color: var(--cor-escuro);
+  color: #cbd5e1;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rodape a {
+  color: var(--cor-primaria);
+}
+
+/* =========================================================
+   10. MEDIA QUERIES (TABLETS >= 768px E DESKTOPS >= 1024px)
+   ========================================================= */
+@media (min-width: 768px) {
+  .cabecalho-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .banner-texto h1 {
+    font-size: 2.75rem;
+  }
+
+  .banner-acoes {
+    flex-direction: row;
+  }
+
+  .grade-eventos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-regras,
+  .linha-dupla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .opcoes-inline {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade-eventos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layout-detalhes {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+  }
+}
